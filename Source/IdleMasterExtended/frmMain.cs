@@ -494,7 +494,7 @@ namespace IdleMasterExtended
                 if (Settings.Default.NoSleep && status.ActiveGames.Count > 0) NativeMethods.SetThreadExecutionState(NativeMethods.ExecutionState.EsContinuous | NativeMethods.ExecutionState.EsSystemRequired);
                 else AllowSleep();
                 SetMessage(status.Error ?? (status.GameplayActive
-                    ? UiText.Get(status.ActiveGames.Count > 0 ? "gaming_warmup" : "gaming_waiting")
+                    ? UiText.Get(status.ActiveGames.Count > 10 ? "gaming_warmup" : "gaming_waiting")
                     : status.ReadFailure.HasValue ? UiText.Get("running_retry") : UiText.Get("running")));
                 if (CurrentBadge != null && VisualWorkAllowed) _ = LoadArtworkAsync(CurrentBadge.AppId);
             }
